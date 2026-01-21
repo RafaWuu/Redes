@@ -1,6 +1,6 @@
 # Redes - Trabajos Prácticos
 
-### TP1 - File Transfer over UDP
+### TP1 - File Transfer
 
 Se implementa una aplicación cliente-servidor para la transferencia de archivos sobre una red simulada, utilizando el protocolo UDP con mecanismos de recuperación ante errores. Se desarrollaron dos versiones de protocolo confiable: **Stop & Wait** y **Selective Repeat**, aplicadas tanto a operaciones de **upload** como de **download**. El sistema fue validado con **Mininet** mediante simulaciones de pérdida y fragmentación de paquetes.
 
