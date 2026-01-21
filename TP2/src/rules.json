@@ -1,0 +1,64 @@
+[
+    {
+      "name": "Ban port 80 TCP",
+      "switch": 1,
+      "TCP/UDP destination port": 80,
+      "IP protocol": "TCP",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban port 80 TCP",
+      "switch": 5,
+      "TCP/UDP destination port": 80,
+      "IP protocol": "TCP",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban port 80 UDP",
+      "switch": 1,
+      "TCP/UDP destination port": 80,
+      "IP protocol": "UDP",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban port 80 UDP",
+      "switch": 5,
+      "TCP/UDP destination port": 80,
+      "IP protocol": "UDP",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban between h2 and h4",
+      "switch": 1,
+      "IP source address": "10.0.0.2",
+      "IP destination address": "10.0.0.4",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban between h4 and h2",
+      "switch": 5,
+      "IP source address": "10.0.0.4",
+      "IP destination address": "10.0.0.2",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Ban h1 to send UDP on port 5001",
+      "switch": 1,
+      "IP source address": "10.0.0.1",
+      "TCP/UDP destination port": 5001,
+      "IP protocol": "UDP",
+      "Ethertype": "IPv4"
+    },
+    {
+      "name": "Example rule with all fields",
+      "switch": 2,
+      "Ethernet source address": "00:11:22:33:44:55",
+      "Ethernet destination address": "66:77:88:99:AA:BB",
+      "IP source address": "10.0.0.2",
+      "IP destination address": "10.0.0.4",
+      "TCP/UDP source port": 20,
+      "TCP/UDP destination port": 70,
+      "IP protocol": "ICMP",
+      "Ethertype": "IPv4"
+    }
+]
