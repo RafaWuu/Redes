@@ -1,0 +1,9 @@
+python3 ../src/start-server.py -v -H 10.0.0.1 -p 12000 -s storage/server -P snw
+
+python3 ../src/download.py -v -H 10.0.0.1 -p 12000 -d storage/client -n download -P snw
+
+python3 ../src/download.py -v -H 10.0.0.1 -p 12000 -d storage/client -n download2 -P snw
+
+python3 ../src/upload.py -v -H 10.0.0.1 -p 12000 -s storage/client -n upload_snw -P snw
+
+python3 ../src/upload.py -v -H 10.0.0.1 -p 12000 -s storage/client -n upload_tcp -P tcp

@@ -1,0 +1,70 @@
+Conexión cliente a servidor:
+
+cliente envia un paquete de 2 numeros de 4 bytes cada uno:
+el primero representa el numero del paquete
+el segundo representa la acción, en este caso chequear que el server está funcionando
+
+servidor responde con el mismo paquete
+
+Pedido para subir archivo:
+
+cliente envia un paquete compuesto de :
+
+4 bytes con el número del paquete + bytes con el numero 2 + 4 bytes con el largo del nombre del archivo + un string con el nombre del archivo
+
+el servidor responde con el numero de paquete y 4 bytes con el numero 1 si acepta y el 0 si rechaza
+
+Pedido para descargar un archivo
+
+el cliente envia un paquete compuesto de:
+
+4 bytes con el número del paquete + bytes con el numero 4 + 4 bytes con el largo del nombre del archivo + un string con el nombre del archivo
+
+el servidor responde con el numero de paquete y 4 bytes con el numero 1 si rechaza
+
+si el archivo existe, pasa directamente a enviarlo
+
+Enviar archivo:
+
+El que envia el archivo divide este en paquetes de 1024 bytes
+
+luego envia un paquete con los primeros 4 bytes como el numero de paquete, los siguientes 4 con el numero 3
+marcando que se trata de un paquete de datos, el tamaño del paquete va en los siguientes 4 bytes
+y luego van los datos
+
+el que lo recibe envia 8 bytes (numero de paquete y 1) confirmando la recepción
+
+Para el protocolo Stop and wait, se hace de un paquete a la vez, para el de tcp y selective ack
+se envian todos los paquetes a la vez, se verifica que paquetes tienen su ack y se repite 
+con los que no lo tienen hasta que no quede paquete sin ack
+
+una vez el archivo se termine de transmitir, se manda un paquete como el de datos pero con
+los 4 bytes de tamaño en 0
+
+si el archivo fue de cliente a servidor, el cliente puede cerrar una vez tenga el ack
+y el servidor cierra el hilo pasado t tiempo sin recibir nada
+
+si el archivo fue del servidor al cliente, el servidor se queda esperando la confirmación de este
+ultimo paquete, que podría perderse pero el cliente se va una vez lo envia.
+
+
+
+Formato de paquetes
+
+número de paquete [4 bytes] + acción que realiza [4 byte] + información adicional [variable]
+
+número de paquete: número natural positivo que determina el número de paquete. Lo aumenta el que envia
+informacion (siempre es el cliente en caso de upload, en caso de download empieza el cliente y sigue el server)
+
+acción: número de indica que tiene el paquete
+    1 - confirmacion
+    2 - pedido de upload
+    4 - pedido de download
+    3 - datos
+
+informacion adicional: depende de que hace el paquete
+    1: no es necesario
+    2 y 4: largo del nombre y nombre del archivo
+    3: largo del fragmento y fragmento del archivo
+
+Un caso especial es para el fin del archivo, donde se marca como datos pero con tamaño 0
